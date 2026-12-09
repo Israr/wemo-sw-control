@@ -125,6 +125,13 @@ def cmd_toggle(args):
     print(f"{dev.name}: {fmt_state(dev)}")
 
 
+def cmd_rename(args):
+    dev = get_device(args.host, args.name)
+    old = dev.name
+    dev.basicevent.ChangeFriendlyName(FriendlyName=args.new_name)
+    print(f"Renamed {old!r} -> {dev.basicevent.GetFriendlyName()['FriendlyName']!r}")
+
+
 def cmd_monitor(args):
     dev = get_device(args.host, args.name)
     print(f"Monitoring {dev.name} every {args.interval}s (Ctrl-C to stop)")
@@ -175,6 +182,11 @@ def build_parser() -> argparse.ArgumentParser:
         p = sub.add_parser(cmd, help=help_)
         add_target(p)
         p.set_defaults(func=func)
+
+    p = sub.add_parser("rename", help="set the device's friendly name")
+    add_target(p)
+    p.add_argument("new_name", help="new friendly name")
+    p.set_defaults(func=cmd_rename)
 
     p = sub.add_parser("monitor", help="poll state and power draw periodically")
     add_target(p)
