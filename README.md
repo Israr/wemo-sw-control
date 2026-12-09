@@ -24,9 +24,10 @@ uv run main.py <command> [options]
 | `on`       | Turn the switch on                                  |
 | `off`      | Turn the switch off                                 |
 | `toggle`   | Toggle the switch                                   |
+| `rename`   | Set the device's friendly name                      |
 | `monitor`  | Poll state and power draw periodically             |
 
-`status`, `on`, `off`, `toggle` and `monitor` accept:
+`status`, `on`, `off`, `toggle`, `rename` and `monitor` accept:
 
 - `--host <ip>` – talk to a device directly (skips discovery)
 - `--name <name>` – pick a discovered device by friendly name (defaults to the first one found)
@@ -49,6 +50,7 @@ uv run main.py <command> [options]
 uv run main.py discover
 uv run main.py status --host 192.168.128.197
 uv run main.py on --name "Desk Lamp"
+uv run main.py rename --host 192.168.128.197 "Desk Lamp"
 uv run main.py monitor --host 192.168.128.197 --interval 2 --count 30
 ```
 
